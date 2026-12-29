@@ -57,7 +57,7 @@ public class UnifiedDiffTests
 
         var patch = UnifiedDiff.Format(Diff.Compute(oldLines, newLines), context: 3);
 
-        Assert.Single(patch.Split("\n").Where(l => l.StartsWith("@@ -", StringComparison.Ordinal)));
+        Assert.Single(patch.Split("\n"), l => l.StartsWith("@@ -", StringComparison.Ordinal));
         Assert.Equal(newLines, UnifiedDiff.Apply(oldLines, patch).ToArray());
     }
 
